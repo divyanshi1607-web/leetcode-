@@ -1,0 +1,18 @@
+char** fizzBuzz(int n, int* returnSize) {
+    char** ans = (char**)malloc(n * sizeof(char*));
+    *returnSize = n;
+
+    for (int i = 1; i <= n; i++) {
+        ans[i - 1] = (char*)malloc(9 * sizeof(char)); // "FizzBuzz" + '\0' = 9 chars
+        if (i % 3 == 0 && i % 5 == 0) {
+            sprintf(ans[i - 1], "FizzBuzz");
+        } else if (i % 3 == 0) {
+            sprintf(ans[i - 1], "Fizz");
+        } else if (i % 5 == 0) {
+            sprintf(ans[i - 1], "Buzz");
+        } else {
+            sprintf(ans[i - 1], "%d", i);
+        }
+    }
+    return ans;
+}
